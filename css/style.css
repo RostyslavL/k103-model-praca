@@ -1,23 +1,18 @@
-* {
-  box-sizing: border-box;
+:root { color-scheme: light dark; --bg:#e9efec; --panel:#fff; --ink:#18261f; --accent:#14593f; --on-accent:#fff; --rail:#4d5a54; --wood:#a8794a; --focus:#b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#101713; --panel:#1a241f; --ink:#e8efeb; --accent:#8fd6b4; --on-accent:#0d1a14; --rail:#b7c4bd; --wood:#8a6540; --focus:#ffb4a9; }
 }
-body {
-  font:
-    16px Arial,
-    sans-serif;
-  margin: 0;
-  color: #222;
-}
-main {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px;
-}
-a {
-  color: #005fcc;
-}
-a:focus-visible {
-  outline: 3px solid #005fcc;
-  outline-offset: 3px;
-}
+* { box-sizing: border-box; }
+body { font: 1.0625rem/1.6 system-ui, "Segoe UI", Arial, sans-serif; margin: 0; color: var(--ink); background: var(--bg); }
+main { width: min(100% - 2rem, 900px); margin: clamp(1rem, 6vw, 4rem) auto; padding: clamp(1.25rem, 5vw, 3rem); background: var(--panel); border-radius: 6px; }
+h1 { font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif; font-size: clamp(1.9rem, 7vw, 3.25rem); line-height: 1.1; margin: 0 0 1.5rem; text-wrap: balance; overflow-wrap: anywhere; }
+/* tor kolejowy: dwie szyny na podkładach */
+h1::after { content: ""; display: block; height: 22px; margin-top: 1rem;
+  background:
+    linear-gradient(transparent 4px, var(--rail) 4px 7px, transparent 7px 15px, var(--rail) 15px 18px, transparent 18px),
+    repeating-linear-gradient(90deg, var(--wood) 0 7px, transparent 7px 20px); }
+p { max-width: 60ch; }
+#termin { font-size: 1.3rem; font-weight: 700; border-left: 6px solid var(--wood); padding-left: .75rem; }
+a { display: inline-block; margin-top: 1rem; padding: .75rem 1.25rem; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
