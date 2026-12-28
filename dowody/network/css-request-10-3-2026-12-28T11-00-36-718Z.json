@@ -1,0 +1,10 @@
+{
+  "expectedHour": "10.3",
+  "pageUrl": "https://rostyslavl.github.io/k103-model-praca/",
+  "requestUrl": "https://rostyslavl.github.io/k103-model-praca/css/style.css",
+  "method": "GET",
+  "statusCode": 200,
+  "contentType": "text/css; charset=utf-8",
+  "responseBytes": 1629,
+  "capturedAt": "2026-12-28T11:00:36.709Z"
+}
