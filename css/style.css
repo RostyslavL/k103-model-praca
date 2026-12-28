@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px Arial,
+    sans-serif;
+  margin: 0;
+  color: #222;
+}
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+a {
+  color: #005fcc;
+}
+a:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
