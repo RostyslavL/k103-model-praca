@@ -1,0 +1,52 @@
+name: Cypress acceptance tests
+
+"on":
+  workflow_dispatch:
+    inputs:
+      godzina:
+        description: "Expected meeting hour on the published site"
+        required: true
+        type: choice
+        options:
+          - "09.00"
+          - "10.30"
+        default: "10.30"
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: AT-01 to AT-06 — GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Cypress against the public website
+        run: >-
+          npx cypress run
+          --config baseUrl=https://rostyslavl.github.io/k103-model-praca/
+          --env godzina=${{ inputs.godzina }}
+
+      - name: Upload Cypress reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zestaw-04-cypress-${{ inputs.godzina }}-${{ github.run_number }}
+          path: |
+            dowody/cypress/screenshots/
+            dowody/network/
+            dowody/raport/
+          if-no-files-found: warn
+          retention-days: 30

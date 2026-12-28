@@ -1,0 +1,199 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 6,
+    "passes": 6,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-28T10:54:50.610Z",
+    "end": "2026-12-28T10:54:56.100Z",
+    "duration": 5490,
+    "testsRegistered": 6,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2bcaff67-2f80-4119-8032-b83e631eaa5b",
+      "title": "",
+      "fullFile": "cypress\\e2e\\strona.cy.js",
+      "file": "cypress\\e2e\\strona.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+          "title": "Pracownia Model — odbiór publikacji",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "AT-01 strona główna po HTTPS",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-01 strona główna po HTTPS",
+              "timedOut": null,
+              "duration": 1808,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(\"index.html\");\ncy.location(\"protocol\").should(\"eq\", \"https:\");\ncy.contains(\"h1\", \"Warsztaty makiety kolejowej\").should(\"be.visible\");\ncy.get(\"#termin\").should(\"contain\", GODZINA);\ncy.screenshot(`AT-01-strona-glowna-HTTPS-${suffix}`, {\n  capture: \"viewport\",\n  overwrite: true\n});",
+              "err": {},
+              "uuid": "bfbc80c3-32b3-45e7-be9c-3cad4fb14661",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-02 Kontakt działa pod bezpośrednim adresem",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-02 Kontakt działa pod bezpośrednim adresem",
+              "timedOut": null,
+              "duration": 621,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(\"kontakt.html\");\ncy.contains(\"h1\", \"Kontakt do Pracowni Model\").should(\"be.visible\");\ncy.contains(\"p\", \"Organizator: Pracownia Model.\").should(\"be.visible\");\ncy.screenshot(`AT-02-kontakt-direct-${suffix}`, {\n  capture: \"viewport\",\n  overwrite: true\n});",
+              "err": {},
+              "uuid": "202caf9c-7e26-4911-a7a0-4f715784eab2",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-03 link do Kontaktu i powrót działają",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-03 link do Kontaktu i powrót działają",
+              "timedOut": null,
+              "duration": 891,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(\"index.html\");\ncy.get(\"#termin\").should(\"contain\", GODZINA);\ncy.contains(\"a\", \"Kontakt z organizatorem\").should(\"have.attr\", \"href\", \"kontakt.html\").click();\ncy.location(\"pathname\").should(\"include\", \"kontakt.html\");\ncy.contains(\"h1\", \"Kontakt do Pracowni Model\").should(\"be.visible\");\ncy.contains(\"a\", \"Strona główna warsztatów\").should(\"have.attr\", \"href\", \"index.html\").click();\ncy.location(\"pathname\").should(\"match\", /\\/$|\\/index\\.html$/);\ncy.contains(\"h1\", \"Warsztaty makiety kolejowej\").should(\"be.visible\");\ncy.get(\"#termin\").should(\"contain\", GODZINA);\ncy.screenshot(`AT-03-nawigacja-powrot-${suffix}`, {\n  capture: \"viewport\",\n  overwrite: true\n});",
+              "err": {},
+              "uuid": "0de19c41-626a-4a27-9bb4-1a1aa160a1e1",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-04 arkusz CSS pobiera się i wpływa na wygląd",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-04 arkusz CSS pobiera się i wpływa na wygląd",
+              "timedOut": null,
+              "duration": 455,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(\"index.html\");\ncy.get('link[rel=\"stylesheet\"]').should(\"have.attr\", \"href\", \"css/style.css\").then($link => {\n  const requestUrl = new URL($link.attr(\"href\"), Cypress.config(\"baseUrl\")).toString();\n  cy.request({\n    url: requestUrl,\n    failOnStatusCode: false\n  }).then(response => {\n    expect([200, 304]).to.include(response.status);\n    cy.task(\"saveNetworkEvidence\", {\n      expectedHour: GODZINA,\n      pageUrl: Cypress.config(\"baseUrl\"),\n      requestUrl,\n      method: \"GET\",\n      statusCode: response.status,\n      contentType: response.headers[\"content-type\"] || null,\n      responseBytes: typeof response.body === \"string\" ? response.body.length : JSON.stringify(response.body).length,\n      capturedAt: new Date().toISOString()\n    });\n  });\n});\ncy.get(\"a\").should(\"have.css\", \"display\", \"inline-block\");\ncy.screenshot(`AT-04-CSS-zaladowany-${suffix}`, {\n  capture: \"viewport\",\n  overwrite: true\n});",
+              "err": {},
+              "uuid": "2cccf1fc-d6a9-4a57-ae30-6fa9967bc3fb",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-05 obie strony mieszczą się przy szerokości 375 px",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-05 obie strony mieszczą się przy szerokości 375 px",
+              "timedOut": null,
+              "duration": 775,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.viewport(375, 812);\nfor (const page of [\"index.html\", \"kontakt.html\"]) {\n  cy.visit(page);\n  cy.document().should(document => {\n    expect(document.documentElement.scrollWidth).to.be.at.most(document.documentElement.clientWidth);\n  });\n  cy.screenshot(`AT-05-${page.replace(\".html\", \"\")}-375px-${suffix}`, {\n    capture: \"viewport\",\n    overwrite: true\n  });\n}",
+              "err": {},
+              "uuid": "9dc590b0-547c-4060-a0a6-b55e9be5cfe9",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-06 Tab i Enter obsługują link do Kontaktu",
+              "fullTitle": "Pracownia Model — odbiór publikacji AT-06 Tab i Enter obsługują link do Kontaktu",
+              "timedOut": null,
+              "duration": 740,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(\"index.html\");\ncy.get(\"body\").click(\"topLeft\");\ncy.press(Cypress.Keyboard.Keys.TAB);\ncy.focused().should(\"have.attr\", \"href\", \"kontakt.html\").and(\"have.text\", \"Kontakt z organizatorem\").and(\"have.css\", \"outline-style\", \"solid\").and(\"have.css\", \"outline-width\", \"3px\");\ncy.screenshot(`AT-06-fokus-klawiatury-${suffix}`, {\n  capture: \"viewport\",\n  overwrite: true\n});\ncy.press(Cypress.Keyboard.Keys.ENTER);\ncy.location(\"pathname\").should(\"include\", \"kontakt.html\");\ncy.contains(\"h1\", \"Kontakt do Pracowni Model\").should(\"be.visible\");",
+              "err": {},
+              "uuid": "bcc91864-6af1-4a89-a1a7-a56af0113773",
+              "parentUUID": "b6aaa2c7-8847-4783-96c1-99ce12ab032c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bfbc80c3-32b3-45e7-be9c-3cad4fb14661",
+            "202caf9c-7e26-4911-a7a0-4f715784eab2",
+            "0de19c41-626a-4a27-9bb4-1a1aa160a1e1",
+            "2cccf1fc-d6a9-4a57-ae30-6fa9967bc3fb",
+            "9dc590b0-547c-4060-a0a6-b55e9be5cfe9",
+            "bcc91864-6af1-4a89-a1a7-a56af0113773"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5290,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "wersja-0900",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "dowody/raport",
+        "reportFilename": "wersja-0900",
+        "inlineAssets": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-28T10:54:56.176Z",
+  "runId": "2026-12-28T10-54-56-175Z",
+  "baseUrl": "https://rostyslavl.github.io/k103-model-praca/",
+  "expectedHour": "nieokreslona",
+  "stats": null,
+  "runErrors": [],
+  "tests": [
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-01 strona główna po HTTPS"
+      ],
+      "state": "passed",
+      "duration": 1841,
+      "error": null,
+      "screenshots": []
+    },
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-02 Kontakt działa pod bezpośrednim adresem"
+      ],
+      "state": "passed",
+      "duration": 637,
+      "error": null,
+      "screenshots": []
+    },
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-03 link do Kontaktu i powrót działają"
+      ],
+      "state": "passed",
+      "duration": 923,
+      "error": null,
+      "screenshots": []
+    },
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-04 arkusz CSS pobiera się i wpływa na wygląd"
+      ],
+      "state": "passed",
+      "duration": 481,
+      "error": null,
+      "screenshots": []
+    },
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-05 obie strony mieszczą się przy szerokości 375 px"
+      ],
+      "state": "passed",
+      "duration": 791,
+      "error": null,
+      "screenshots": []
+    },
+    {
+      "spec": "cypress\\e2e\\strona.cy.js",
+      "title": [
+        "Pracownia Model — odbiór publikacji",
+        "AT-06 Tab i Enter obsługują link do Kontaktu"
+      ],
+      "state": "passed",
+      "duration": 754,
+      "error": null,
+      "screenshots": []
+    }
+  ],
+  "screenshots": [
+    "cypress/screenshots/strona.cy.js/AT-01-strona-glowna-HTTPS-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-02-kontakt-direct-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-03-nawigacja-powrot-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-04-CSS-zaladowany-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-05-index-375px-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-05-kontakt-375px-09-00.png",
+    "cypress/screenshots/strona.cy.js/AT-06-fokus-klawiatury-09-00.png"
+  ]
+}

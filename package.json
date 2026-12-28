@@ -4,6 +4,9 @@
   "scripts": {
     "start": "http-server . -p 8080 -c-1",
     "test": "cypress run",
+    "test:online:09": "cypress run --config baseUrl=https://rostyslavl.github.io/k103-model-praca/ --env godzina=09.00",
+    "test:online:10-30": "cypress run --config baseUrl=https://rostyslavl.github.io/k103-model-praca/ --env godzina=10.30",
+    "test:local": "cypress run --config baseUrl=http://127.0.0.1:8080/ --env godzina=10.30",
     "test:open": "cypress open"
   },
   "devDependencies": {
